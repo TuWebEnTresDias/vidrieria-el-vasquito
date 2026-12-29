@@ -29,3 +29,34 @@
 
 .marquee-ready .marquee-list{min-width:100vw;justify-content:space-around}
 @media(prefers-reduced-motion:reduce){.marquee-ready .marquee-list{min-width:0;justify-content:center}}
+/* V5 carousel – centered hero photograph with clipped, lower side previews. */
+.photo-carousel.carousel-ready{--slide-width:62.4%;--preview-shift:59.5%;--slide-height:clamp(255px,33.4vw,620px);--carousel-arrow-bg:#fffaf0;--carousel-arrow-ink:#17332a;--carousel-dot:#bdb5a3;--carousel-active:#284936;max-width:none;width:100%;position:relative;margin-inline:auto;min-width:0;padding:0 0 58px;overflow:hidden;overflow:clip}
+.photo-carousel.carousel-ready .carousel-track{display:block;position:relative;height:calc(var(--slide-height) + 28px);width:100%;min-width:0;min-height:0;overflow:hidden;overflow:clip;padding:0;touch-action:pan-y pinch-zoom;scrollbar-width:none;overscroll-behavior:auto;scroll-snap-type:none}
+.photo-carousel.carousel-ready .carousel-track::-webkit-scrollbar{display:none}
+.photo-carousel.carousel-ready .carousel-track figure{position:absolute;left:50%;top:50%;width:var(--slide-width);height:var(--slide-height);max-width:none;min-width:0;min-height:0;margin:0;border-radius:17px;overflow:hidden;transform:translate(-50%,-50%) scale(.85);box-shadow:0 14px 28px #17292324;background:#e2dfd2;transition:left .36s cubic-bezier(.22,.72,.25,1),transform .36s cubic-bezier(.22,.72,.25,1),opacity .25s ease;z-index:1;opacity:.88;grid-column:auto;grid-row:auto}
+.photo-carousel.carousel-ready .carousel-track figure[data-slide="previous"]{left:calc(50% - var(--preview-shift))}
+.photo-carousel.carousel-ready .carousel-track figure[data-slide="next"]{left:calc(50% + var(--preview-shift))}
+.photo-carousel.carousel-ready .carousel-track figure[data-slide="current"]{left:50%;transform:translate(-50%,-50%) scale(1);z-index:2;opacity:1;box-shadow:0 15px 32px #17292335}
+.photo-carousel.carousel-ready .carousel-track figure img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 53%;user-select:none;-webkit-user-drag:none}
+.photo-carousel.carousel-ready .carousel-track figure figcaption{position:absolute;inset:auto 0 0;color:#fff;background:linear-gradient(0deg,#142b23d9,transparent);padding:55px 25px 18px;font-size:clamp(17px,1.75vw,24px);font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.photo-carousel.carousel-ready .carousel-track figure[data-slide="current"] figcaption{opacity:1}
+.photo-carousel.carousel-ready .carousel-controls{position:absolute;inset:0;display:block;margin:0;padding:0;pointer-events:none}
+.photo-carousel.carousel-ready .carousel-controls[hidden]{display:none!important}
+.photo-carousel.carousel-ready .carousel-controls button{pointer-events:auto;border:0;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font:inherit;color:var(--carousel-arrow-ink)}
+.photo-carousel.carousel-ready .carousel-arrow{position:absolute;top:calc((var(--slide-height) + 28px)/2);transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:var(--carousel-arrow-bg);box-shadow:0 5px 20px #101e1660;z-index:4;transition:background .18s,scale .18s}
+.photo-carousel.carousel-ready .carousel-arrow:hover{background:#fff;scale:1.06}
+.photo-carousel.carousel-ready .carousel-prev{left:calc((100% - var(--slide-width))/2 + 12px)}
+.photo-carousel.carousel-ready .carousel-next{right:calc((100% - var(--slide-width))/2 + 12px)}
+.photo-carousel.carousel-ready .carousel-dots{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:0;z-index:4}
+.photo-carousel.carousel-ready .carousel-dots button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;position:relative}
+.photo-carousel.carousel-ready .carousel-dots button:before{content:"";display:block;width:12px;height:12px;border:0;background:var(--carousel-dot);border-radius:50%;margin:0;opacity:1;transform:none;transition:background .2s,transform .2s}
+.photo-carousel.carousel-ready .carousel-dots button[aria-current="true"]:before{background:var(--carousel-active);transform:scale(1.08)}
+.photo-carousel.carousel-ready .carousel-dots button:hover{background:transparent}
+.photo-carousel.carousel-ready .carousel-sr,.photo-carousel.carousel-ready .carousel-pause{position:absolute;width:1px;height:1px;min-width:0;min-height:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:-1px;padding:0;border:0}
+.photo-carousel.carousel-ready .carousel-pause[hidden]{display:none!important}
+.photo-carousel.carousel-ready .carousel-pause:focus-visible{clip-path:none;width:auto;height:auto;min-height:44px;white-space:normal;overflow:visible;padding:8px 13px;background:var(--carousel-arrow-bg);border-radius:7px;left:50%;bottom:49px;transform:translateX(-50%);z-index:6}
+.photo-carousel.carousel-ready .carousel-track:focus-visible{outline:3px solid var(--carousel-active);outline-offset:-4px;border-radius:0}
+.photo-carousel.carousel-ready .carousel-controls button:focus-visible{outline:3px solid var(--carousel-active);outline-offset:3px}
+@media(max-width:720px){.photo-carousel.carousel-ready{--slide-width:82%;--preview-shift:79%;--slide-height:clamp(185px,55vw,382px);padding-bottom:52px}.photo-carousel.carousel-ready .carousel-track figure{border-radius:12px}.photo-carousel.carousel-ready .carousel-arrow{width:46px;height:46px}.photo-carousel.carousel-ready .carousel-prev{left:calc((100% - var(--slide-width))/2 + 6px)}.photo-carousel.carousel-ready .carousel-next{right:calc((100% - var(--slide-width))/2 + 6px)}.photo-carousel.carousel-ready .carousel-track figure figcaption{font-size:clamp(15px,4.2vw,19px);padding:44px 15px 12px}.photo-carousel.carousel-ready .carousel-dots button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.photo-carousel.carousel-ready .carousel-track figure,.photo-carousel.carousel-ready .carousel-track figure figcaption,.photo-carousel.carousel-ready .carousel-controls button,.photo-carousel.carousel-ready .carousel-dots button:before{transition:none!important}}
+.gallery-v4>.shell{width:100%;max-width:none;padding-inline:0}.gallery-v4 .gallery-intro,.gallery-v4 .gallery-disclosure,.gallery-v4 .photo-carousel:not(.carousel-ready){width:min(calc(100% - 40px),900px);margin-inline:auto}.gallery-v4 .gallery-intro{max-width:720px}.gallery-v4 .photo-carousel.carousel-ready{--carousel-arrow-ink:#20463f;--carousel-active:#20463f;--carousel-dot:#aeb9a8;--carousel-arrow-bg:#f7f8f0}
