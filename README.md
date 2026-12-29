@@ -1,2 +1,2 @@
 # vidrieria-el-vasquito
-Propuesta web de demostración
+Web personalizada de Vidriería El Vasquito. Vista preliminar noindex.
