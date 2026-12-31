@@ -63,3 +63,6 @@
 
 /* Compact services ribbon: one row by default, pause available on keyboard focus. */
 .service-marquee{position:relative;padding:0}.service-marquee .marquee-list{padding-block:12px}.marquee-keyboard-toggle{position:absolute;z-index:3;top:50%;left:12px;transform:translateY(-50%);min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid #88a492;background:#244b45;color:#f6f7ec;clip-path:inset(50%);white-space:nowrap}.marquee-keyboard-toggle[hidden]{display:none!important}.marquee-keyboard-toggle:focus-visible{clip-path:none;outline:2px solid #fff;outline-offset:-2px}.marquee-keyboard-toggle:focus:not(:focus-visible){clip-path:inset(50%)}
+
+/* Mantener cinco tarjetas con el mismo ancho y centrar la segunda fila. */
+@media(min-width:761px){.services.services-five{grid-template-columns:repeat(6,minmax(0,1fr))}.services-five>.service-card{grid-column:span 2}.services-five>.service-card:nth-child(4){grid-column:2/span 2}.services-five>.service-card:nth-child(5){grid-column:4/span 2}}
